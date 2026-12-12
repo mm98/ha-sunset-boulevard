@@ -163,7 +163,7 @@ class SunsetBoulevardCoordinator(
 
     async def _fetch(self, url: str) -> str:
         session = async_get_clientsession(self.hass)
-        async with asyncio.timeout(30):
+        async with asyncio.timeout(10):
             response = await session.get(url, headers=FETCH_HEADERS)
             response.raise_for_status()
             return await response.text()
